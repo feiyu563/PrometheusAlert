@@ -210,6 +210,8 @@ func GetChannelName(key string) string {
 		return "阿里云电话"
 	case "bddx":
 		return "百度云短信"
+	case "twilio":
+		return "Twilio 电话"
 	case "rlydh":
 		return "容联云电话"
 	case "7moordx":

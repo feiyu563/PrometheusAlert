@@ -190,6 +190,8 @@ func (c *PrometheusAlertController) PrometheusAlert() {
 				if pMsg.ToUser == "" || pMsg.ToUser == beego.AppConfig.String("WorkWechat_ToUser") {
 					pMsg.ToUser = targetUrl
 				}
+			case "twilio":
+				pMsg.Phone = checkURL(pMsg.Phone, targetUrl)
 			default:
 				if pMsg.Phone == "" || pMsg.Phone == GetUserPhone(1) {
 					pMsg.Phone = targetUrl
@@ -441,7 +443,7 @@ func AlertRouterSet(xalert map[string]interface{}, PMsg PrometheusAlertMsg, Tpl 
 			case "rl":
 				PMsg.GroupId = router_value.UrlOrPhone
 			//短信、电话
-			case "txdx", "hwdx", "bddx", "alydx", "txdh", "alydh", "rlydh", "7moordx", "7moordh":
+			case "txdx", "hwdx", "bddx", "alydx", "txdh", "alydh", "rlydh", "twilio", "7moordx", "7moordh":
 				PMsg.Phone = router_value.UrlOrPhone
 			//异常参数
 			default:
@@ -573,6 +575,8 @@ func SendMessagePrometheusAlert(message string, pmsg *PrometheusAlertMsg, logsig
 	//阿里云电话
 	case "alydh":
 		ReturnMsg += PostALYphonecall(message, pmsg.Phone, logsign)
+	case "twilio":
+		ReturnMsg += PostTwilioPhoneCall(message, pmsg.Phone, logsign)
 	//容联云电话
 	case "rlydh":
 		ReturnMsg += PostRLYphonecall(message, pmsg.Phone, logsign)

@@ -277,6 +277,11 @@
 						</td>
 					</tr>
 
+                    <tr class="text-center">
+                      <td><span class="badge badge-light p-2">20</span></td>
+                      <td class="text-left"><span class="badge bg-purple p-2">Twilio 电话</span></td>
+                      <td><button id="twilio" class="btn btn-sm btn-outline-warning text-dark font-weight-bold test-btn">拨打测试电话</button></td>
+                    </tr>
 				</tbody>
 			</table>
           </div>
@@ -323,6 +328,7 @@ $(function(){
 
   // Event delegation to support datatable searches and filtering
   $(document).on("click", ".test-btn", function(){
+      if (this.id === "twilio" && !confirm("将拨打 TWILIO_TO 中的全部号码，可能产生费用。确认拨打？")) return;
       var self = this;
       var originalHtml = $(self).html();
       $(self).prop("disabled", true).removeClass("btn-outline-warning").addClass("btn-secondary").html('<i class="fas fa-spinner fa-spin mr-1"></i> 发送中...');
