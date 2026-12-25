@@ -101,6 +101,7 @@
 					<option value="alydx" {{if eq .Template.Tpltype "alydx"}}selected="selected"{{end}}>阿里云短信</option>
 					<option value="alydh" {{if eq .Template.Tpltype "alydh"}}selected="selected"{{end}}>阿里云电话</option>
 					<option value="bddx" {{if eq .Template.Tpltype "bddx"}}selected="selected"{{end}}>百度云短信</option>
+					<option value="twilio" {{if eq .Template.Tpltype "twilio"}}selected="selected"{{end}}>Twilio 电话</option>
 					<option value="rlydh" {{if eq .Template.Tpltype "rlydh"}}selected="selected"{{end}}>容联云电话</option>
 					<option value="7moordx" {{if eq .Template.Tpltype "7moordx"}}selected="selected"{{end}}>七陌短信</option>
 					<option value="7moordh" {{if eq .Template.Tpltype "7moordh"}}selected="selected"{{end}}>七陌语音电话</option>
@@ -367,7 +368,7 @@ function sendtest(){
 	} else if(utype.value=="kafka"){
 		sendurl='{{ urlfor "PrometheusAlertController.PrometheusAlert"}}?type='+utype.value+'&tpl='+uname.value;
 	} else{
-	   sendurl='{{ urlfor "PrometheusAlertController.PrometheusAlert"}}?type='+utype.value+'&tpl='+uname.value+'&phone='+upurl.value;
+	   sendurl='{{ urlfor "PrometheusAlertController.PrometheusAlert"}}?type='+utype.value+'&tpl='+uname.value+'&phone='+encodeURIComponent(upurl.value);
 	}
 	if (upjson.value.length==0){
 		alert('消息协议JSON内容不能为空');

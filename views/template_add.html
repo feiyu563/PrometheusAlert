@@ -100,6 +100,7 @@
 					<option value="alydx">阿里云短信</option>
 					<option value="alydh">阿里云电话</option>
 					<option value="bddx">百度云短信</option>
+					<option value="twilio">Twilio 电话</option>
 					<option value="rlydh">容联云电话</option>
 					<option value="7moordx">七陌短信</option>
 					<option value="7moordh">七陌语音电话</option>
@@ -362,7 +363,7 @@ function sendtest(){
 	} else if(utype.value=="kafka"){
 		sendurl='{{ urlfor "PrometheusAlertController.PrometheusAlert"}}?type='+utype.value+'&tpl='+uname.value;
 	} else{
-	   sendurl='{{ urlfor "PrometheusAlertController.PrometheusAlert"}}?type='+utype.value+'&tpl='+uname.value+'&phone='+upurl.value;
+	   sendurl='{{ urlfor "PrometheusAlertController.PrometheusAlert"}}?type='+utype.value+'&tpl='+uname.value+'&phone='+encodeURIComponent(upurl.value);
 	}
 	if (upjson.value.length==0){
 		alert('消息协议JSON内容不能为空');

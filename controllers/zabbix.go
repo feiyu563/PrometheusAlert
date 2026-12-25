@@ -93,6 +93,8 @@ func SendMessageZabbix(message ZabbixMessage, logsign string) string {
 			message.ZabbixTarget = GetUserPhone(1)
 		}
 		ret = ret + PostALYphonecall(message.ZabbixMessage, message.ZabbixTarget, logsign)
+	case "twilio":
+		ret = PostTwilioPhoneCall(message.ZabbixMessage, message.ZabbixTarget, logsign)
 	//容联云电话
 	case "rlydh":
 		if message.ZabbixTarget == "" {

@@ -612,6 +612,41 @@
         </div>
       </div>
 
+      <div class="card card-secondary collapsed-card">
+        <div class="card-header">
+          <h3 class="card-title"><i class="fas fa-phone-alt mr-2"></i> Twilio 电话</h3>
+          <div class="card-tools"><button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-plus"></i></button></div>
+        </div>
+        <div class="card-body">
+          <div class="custom-control custom-switch mb-3">
+            <input type="checkbox" class="custom-control-input config-switch" id="open-twilio" name="open-twilio" {{if eq (index .Configs "open-twilio") "1"}}checked{{end}}>
+            <label class="custom-control-label" for="open-twilio">启用 Twilio 付费电话</label>
+          </div>
+          <div class="row">
+            <div class="col-sm-6 form-group"><label>Account SID</label>
+              <input type="text" class="form-control" name="TWILIO_ACCOUNT_SID" value="{{index .Configs "TWILIO_ACCOUNT_SID"}}"></div>
+            <div class="col-sm-6 form-group"><label>Auth Token</label>
+              <input type="password" class="form-control" name="TWILIO_AUTH_TOKEN" autocomplete="new-password" placeholder="留空保留已有令牌"></div>
+            <div class="col-sm-6 form-group"><label>主叫号码 (From)</label>
+              <input type="text" class="form-control" name="TWILIO_FROM" value="{{index .Configs "TWILIO_FROM"}}" placeholder="+14155550100"></div>
+            <div class="col-sm-6 form-group"><label>播报语言</label>
+              <select class="form-control" name="TWILIO_LANGUAGE">
+                <option value="en-US">英语 (美国)</option>
+                <option value="fr-CA" {{if eq (index .Configs "TWILIO_LANGUAGE") "fr-CA"}}selected{{end}}>法语 (加拿大)</option>
+                <option value="zh-CN" {{if eq (index .Configs "TWILIO_LANGUAGE") "zh-CN"}}selected{{end}}>普通话</option>
+              </select></div>
+            <div class="col-12 form-group">
+              <label for="twilio-countries">允许拨打的国家或地区</label>
+              <input id="twilio-countries" type="text" class="form-control" name="TWILIO_ALLOWED_COUNTRIES" value="{{index .Configs "TWILIO_ALLOWED_COUNTRIES"}}" placeholder="CA,US">
+              <small class="text-muted">留空仅允许加拿大和美国。使用两位代码和英文逗号，例如 CA,US,GB。请在 Twilio 同步开启对应地区权限。</small>
+            </div>
+            <div class="col-12 form-group"><label>默认接收号码及白名单 (To，可选)</label>
+              <input type="text" class="form-control" name="TWILIO_TO" value="{{index .Configs "TWILIO_TO"}}" placeholder="+14165550101,+12125550102">
+              <small class="text-muted">留空可通过 phone 动态指定允许地区内的号码。填写后仅允许列表中的号码，未指定目标时拨打全部。多个国际号码用英文逗号分隔。</small></div>
+          </div>
+        </div>
+      </div>
+
       <!-- ==================== 12. 容联云电话 ==================== -->
       <div class="card card-secondary collapsed-card">
         <div class="card-header">

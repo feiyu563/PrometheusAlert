@@ -43,6 +43,19 @@ func (c *MainController) AlertTest() {
 		MobileMessage := "PrometheusAlertCenter测试告警"
 		ret := PostALYphonecall(MobileMessage, beego.AppConfig.String("defaultphone"), logsign)
 		c.Data["json"] = ret
+	case "twilio":
+		if !CheckAccount(c.Ctx) {
+			c.Data["json"] = "请先登录"
+		} else {
+			message := "Prometheus Alert. This is a test call."
+			switch beego.AppConfig.String("TWILIO_LANGUAGE") {
+			case "zh-CN":
+				message = "这是 Prometheus 告警中心的测试电话。"
+			case "fr-CA":
+				message = "Alerte Prometheus. Ceci est un appel de test."
+			}
+			c.Data["json"] = PostTwilioPhoneCall(message, "", logsign)
+		}
 	case "rlydh":
 		MobileMessage := "PrometheusAlertCenter测试告警"
 		ret := PostRLYphonecall(MobileMessage, beego.AppConfig.String("defaultphone"), logsign)
